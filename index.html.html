@@ -1,0 +1,1426 @@
+   
+   <!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title> Fly Next— الطيران والفنادق (متكامل)</title>
+<meta name="description" content="Fly Next — واجهة حجز رحلات وفنادق متكاملة" />
+<style>
+  :root{
+    --primary-blue:#0C2340;
+    --dark-blue:#0A1E3A;
+    --accent-gold:#D4AF37;
+    --accent-orange:#FFA500;
+    --light-blue:#4A90E2;
+    --medium-blue:#1E3A5F;
+    --bg:#f6f6f7;
+    --card:#ffffff;
+    --muted:#6b7785;
+    --text:#102028;
+    --radius:12px;
+    --shadow: 0 10px 30px rgba(11,22,40,0.08);
+    --success:#28a745;
+    --info:#17a2b8;
+    --warning:#ffc107;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0;padding:0;font-family:"Cairo", "Segoe UI", Roboto, Arial, sans-serif;background:var(--bg);color:var(--text);line-height:1.45;direction:rtl;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .container{max-width:1150px;margin:0 auto;padding:0 16px}
+
+  /* Header */
+  header{
+    position:sticky;top:0;z-index:999;background:linear-gradient(90deg, var(--primary-blue), var(--dark-blue));
+    color:#fff;display:flex;align-items:center;justify-content:space-between;padding:12px 18px;box-shadow:0 6px 18px rgba(0,0,0,0.12);
+  }
+  .brand{display:flex;gap:12px;align-items:center}
+  .logo{width:56px;height:56px;border-radius:12px;background:#fff;color:var(--primary-blue);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px}
+  nav ul{display:flex;gap:10px;list-style:none;align-items:center;margin:0;padding:0}
+  nav a{color:#fff;padding:8px 10px;border-radius:8px;font-weight:700}
+  nav a:hover{background:rgba(212,175,55,0.15)}
+  .controls{display:flex;gap:8px;align-items:center}
+  .flag-btn{background:transparent;border:1px solid rgba(255,255,255,0.18);color:#fff;padding:6px 10px;border-radius:8px;cursor:pointer;font-weight:700;font-size:18px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
+  .flag-btn.active{background:var(--accent-gold);color:var(--primary-blue);border-color:transparent}
+  .login-link{background:rgba(212,175,55,0.25);padding:8px 12px;border-radius:8px;color:#fff;font-weight:700;transition:background 0.3s}
+  .login-link:hover{background:rgba(212,175,55,0.35)}
+
+  /* Hero */
+  .hero{position:relative;height:70vh;min-height:420px;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(180deg, rgba(10,30,58,0.7), rgba(10,30,58,0.85)),url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80');background-size:cover;background-position:center;transform:scale(1.03);z-index:0;filter:contrast(1.02)}
+  .hero .inner{position:relative;z-index:2;max-width:1100px;padding:24px;color:#fff}
+  .hero h1{font-size:40px;color:var(--accent-gold);margin-bottom:6px;text-shadow:0 2px 10px rgba(0,0,0,0.3)}
+  .hero p{font-size:17px;margin-bottom:12px;opacity:0.95}
+  .hero .actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .btn-primary{background:linear-gradient(to right, var(--accent-gold), var(--accent-orange));color:var(--primary-blue);padding:12px 18px;border:none;border-radius:10px;font-weight:800;cursor:pointer;box-shadow:0 8px 24px rgba(212,175,55,0.3);transition:transform 0.3s, box-shadow 0.3s}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(212,175,55,0.4)}
+  .btn-outline{background:transparent;color:#fff;border:1px solid rgba(212,175,55,0.5);padding:10px 14px;border-radius:8px;cursor:pointer;transition:background 0.3s}
+  .btn-outline:hover{background:rgba(212,175,55,0.15)}
+
+  /* Booking cards */
+  .booking{width:94%;max-width:980px;background:var(--card);border-radius:var(--radius);padding:18px;margin:12px auto 18px;box-shadow:var(--shadow);border-top:4px solid var(--accent-gold)}
+  .booking h3{margin:0 0 12px;color:var(--primary-blue)}
+  .row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .field{flex:1;min-width:140px}
+  input,select,textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #e6e9ee;background:#fff;font-size:14px;transition:border 0.3s}
+  input:focus,select:focus,textarea:focus{border-color:var(--accent-gold);outline:none}
+  .book-btn{background:linear-gradient(to right, var(--primary-blue), var(--medium-blue));color:#fff;padding:12px;border:none;border-radius:8px;font-weight:800;cursor:pointer;transition:background 0.3s}
+  .book-btn:hover{background:linear-gradient(to right, var(--medium-blue), var(--primary-blue))}
+  .note{font-size:13px;color:var(--muted);margin-top:8px}
+
+  /* Sections */
+  main{max-width:1150px;margin:26px auto;padding:0 16px}
+  .section{background:var(--card);border-radius:12px;padding:20px;margin-bottom:18px;box-shadow:0 8px 28px rgba(0,0,0,0.06);border-top:3px solid var(--accent-gold)}
+  .section h2{color:var(--primary-blue);margin-bottom:12px;position:relative;padding-bottom:8px}
+  .section h2::after{content:"";position:absolute;bottom:0;right:0;width:60px;height:3px;background:linear-gradient(to right, var(--accent-gold), var(--accent-orange));border-radius:2px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .card{background:linear-gradient(180deg,#fff,#fbfbfb);padding:12px;border-radius:10px;border:1px solid #f0f2f5;box-shadow:0 6px 18px rgba(11,22,40,0.04);transition:transform 0.3s, box-shadow 0.3s}
+  .card:hover{transform:translateY(-5px);box-shadow:0 12px 24px rgba(11,22,40,0.1)}
+  .card img{width:100%;height:150px;object-fit:cover;border-radius:8px;margin-bottom:8px}
+  .muted{color:var(--muted);font-size:14px}
+  .card h3{color:var(--primary-blue);margin:8px 0 4px}
+
+  /* Results */
+  .results-wrap{overflow:auto}
+  table{width:100%;border-collapse:collapse;background:var(--card);border-radius:8px;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,0.06)}
+  th,td{padding:12px;border-bottom:1px solid #f1f3f5;text-align:center}
+  th{background:linear-gradient(90deg, var(--primary-blue), var(--medium-blue));color:#fff}
+  .action-btn{background:linear-gradient(to right, var(--primary-blue), var(--medium-blue));color:#fff;padding:8px 12px;border-radius:8px;border:none;cursor:pointer;transition:background 0.3s}
+  .action-btn:hover{background:linear-gradient(to right, var(--accent-gold), var(--accent-orange));color:var(--primary-blue)}
+
+  /* Hotel cards */
+  .hotel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+  .hotel-card{border-radius:10px;background:#fff;overflow:hidden;border:1px solid #f3f4f6;box-shadow:0 6px 18px rgba(0,0,0,0.04);transition:transform 0.3s}
+  .hotel-card:hover{transform:translateY(-5px);box-shadow:0 12px 24px rgba(0,0,0,0.1)}
+  .hotel-card img{height:180px;object-fit:cover;width:100%}
+  .hotel-info{padding:12px}
+
+  /* Reviews */
+  .reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+  .review{padding:12px;border-radius:10px;background:#fff;border:1px solid #f0f2f5;border-left:4px solid var(--accent-gold)}
+
+  /* Newsletter */
+  .newsletter{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .newsletter input{flex:1;min-width:200px}
+
+  /* Footer & modal */
+  footer{padding:20px;background:var(--primary-blue);color:#fff;text-align:center;border-top:4px solid var(--accent-gold)}
+  .modal{position:fixed;inset:0;background:rgba(0,0,0,0.55);display:none;align-items:center;justify-content:center;z-index:2000;padding:12px}
+  .modal.open{display:flex}
+  .panel{background:#fff;padding:18px;border-radius:12px;width:100%;max-width:480px;box-shadow:0 12px 40px rgba(0,0,0,0.2);border-top:4px solid var(--accent-gold)}
+
+  /* Payment Methods */
+  .payment-methods{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:16px}
+  .payment-card{background:#fff;border-radius:10px;padding:16px;border:2px solid #e9ecef;cursor:pointer;transition:all 0.3s;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+  .payment-card:hover{border-color:var(--accent-gold);transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,0.08)}
+  .payment-card.selected{border-color:var(--accent-gold);background:rgba(212,175,55,0.05)}
+  .payment-icon{font-size:32px;margin-bottom:10px;height:40px;display:flex;align-items:center;justify-content:center}
+  .payment-details{display:none;margin-top:20px;padding:16px;background:#f8f9fa;border-radius:8px;border:1px solid #e9ecef}
+  .payment-details.active{display:block}
+  .payment-form .field{margin-bottom:12px}
+  .payment-form label{display:block;margin-bottom:6px;color:var(--muted);font-size:14px}
+  .payment-success{display:none;text-align:center;padding:20px;background:#e8f5e8;border-radius:8px;border:1px solid #28a745;color:#155724}
+  .payment-success.active{display:block}
+  .payment-failed{display:none;text-align:center;padding:20px;background:#f8d7da;border-radius:8px;border:1px solid #dc3545;color:#721c24}
+  .payment-failed.active{display:block}
+
+  /* Focus styles for accessibility */
+  .show-focus :focus {
+    outline: 3px solid var(--accent-gold);
+    outline-offset: 2px;
+  }
+
+  @media (max-width:980px){ .grid{grid-template-columns:repeat(2,1fr)} }
+  @media (max-width:640px){
+    .hero{height:55vh}
+    .booking{margin-top:12px}
+    .grid{grid-template-columns:1fr}
+    header{flex-direction:column;gap:15px;padding:15px}
+    .brand{flex-direction:column;text-align:center}
+    .controls{flex-wrap:wrap;justify-content:center}
+    nav ul{
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      width:100%;
+      margin-top:10px;
+    }
+    nav{
+      width:100%;
+    }
+    .payment-methods{grid-template-columns:repeat(2,1fr)}
+  }
+
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  @media (max-width:640px){ .flag-btn{padding:6px;font-size:16px} }
+</style>
+</head>
+<body>
+<!-- HEADER -->
+<header role="banner" aria-label="Fly Next main header">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">✈</div>
+    <div>
+      <div id="brandTitle" style="font-weight:700;font-size:18px">Fly Next</div>
+      <small id="brandSub" style="opacity:.95;color:rgba(255,255,255,0.9)">فلاي نيكست للطيران والفنادق</small>
+    </div>
+  </div>
+
+
+<nav role="navigation" aria-label="Main navigation">
+      <ul>
+        <li><a href="#home" data-nav id="nav0">الرئيسية</a></li>
+        <li><a href="#flights" data-nav id="nav1">الطيران</a></li>
+        <li><a href="#hotels" data-nav id="nav2">الفنادق</a></li>
+        <li><a href="#destinations" data-nav id="nav3">الوجهات</a></li>
+        <li><a href="#privateplanes" data-nav id="nav4">الطائرات الخاصة</a></li>
+        <li><a href="#transportation" data-nav id="nav5">وسيلة المواصلات</a></li>
+        <li><a href="#paymentMethod" data-nav id="nav6">طرق الدفع</a></li>
+        <li><a href="#reviews" data-nav id="nav7">آراء العملاء</a></li>
+        <li><a href="#contact" data-nav id="nav8">اتصل بنا</a></li>
+      </ul>
+    </nav>
+
+  <div class="controls">
+    <!-- Flags: Egypt (default), UK -->
+    <button class="flag-btn active" id="egBtn" aria-pressed="true" aria-label="Arabic (Egypt)">EG</button>
+    <button class="flag-btn" id="gbBtn" aria-pressed="false" aria-label="English (UK)"> GB</button>
+    <a href="#" id="openLogin" class="login-link">تسجيل الدخول</a>
+  </div>
+</header>
+
+
+<!-- HERO -->
+<section class="hero" id="home" aria-label="الصفحة الرئيسية - فلاي نيكست ">
+  <div class="inner">
+    <h1 id="heroTitle">سافر مع فلاي نيكست  — رفاهية وراحة</h1>
+    <p id="heroSub">احجز رحلاتك وفنادقك بأفضل الأسعار وبواجهة سهلة وسريعة.</p>
+    <div class="actions">
+      <button class="btn-primary" id="discoverBtn">اكتشف العروض</button>
+      <button class="btn-outline" id="aboutBtn">عن الشركة</button>
+    </div>
+  </div>
+</section>
+
+<!-- FLIGHT BOOKING CARD -->
+<section class="booking" id="flights" aria-labelledby="flightHeading">
+  <h3 id="flightHeading">البحث عن الرحلات</h3>
+  <div class="row">
+    <div class="field">
+      <label id="lblFrom" class="muted sr-only">من</label>
+      <input id="from" type="text" placeholder="من — مثلا: القاهرة (CAI)" aria-label="من">
+    </div>
+    <div class="field">
+      <label id="lblTo" class="muted sr-only">إلى</label>
+      <input id="to" type="text" placeholder="إلى — مثلا: دبي (DXB)" aria-label="إلى">
+    </div>
+  </div>
+  <div class="row">
+    <div class="field">
+      <label id="lblDepart" class="muted sr-only">تاريخ المغادرة</label>
+      <input id="depart" type="date" aria-label="تاريخ المغادرة">
+    </div>
+    <div class="field">
+      <label id="lblRet" class="muted sr-only">تاريخ العودة</label>
+      <input id="ret" type="date" aria-label="تاريخ العودة (اختياري)">
+    </div>
+  </div>
+  <div class="row">
+    <div class="field">
+      <label id="lblPass" class="muted sr-only">الركاب</label>
+      <select id="pass" aria-label="عدد الركاب"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select>
+    </div>
+    <div class="field"><label>&nbsp;</label><button class="book-btn" id="searchFlights">ابحث عن رحلات</button></div>
+  </div>
+  <div class="note" id="flightsNote">ملاحظة: النتائج وهمية للعرض فقط.</div>
+</section>
+
+<!-- HOTEL BOOKING CARD -->
+<section class="booking" id="hotels" aria-labelledby="hotelHeading">
+  <h3 id="hotelHeading">البحث عن الفنادق</h3>
+  <div class="row">
+    <div class="field">
+      <label id="lblCity" class="muted sr-only">المدينة</label>
+      <input id="city" type="text" placeholder="المدينة — مثلاً: دبي" aria-label="المدينة">
+    </div>
+    <div class="field">
+      <label id="lblCheckin" class="muted sr-only">الوصول</label>
+      <input id="checkin" type="date" aria-label="تاريخ الوصول">
+    </div>
+    <div class="field">
+      <label id="lblCheckout" class="muted sr-only">المغادرة</label>
+      <input id="checkout" type="date" aria-label="تاريخ المغادرة">
+    </div>
+  </div>
+  <div class="row">
+    <div class="field">
+      <label id="lblGuests" class="muted sr-only">النزلاء</label>
+      <select id="guests" aria-label="عدد النزلاء"><option>1</option><option>2</option><option>3</option><option>4</option></select>
+    </div>
+    <div class="field"><label>&nbsp;</label><button class="book-btn" id="searchHotels">ابحث عن فنادق</button></div>
+  </div>
+</section>
+
+<!-- Results: Flights -->
+<main>
+  <section class="section" aria-labelledby="resultsFlightsTitle" id="resultsFlights">
+    <h2 id="resultsFlightsTitle">نتائج الرحلات</h2>
+    <div class="results-wrap" id="flightsResultsWrap" aria-live="polite">
+      <!-- table injected by JS -->
+      <table id="flightsTable" role="table" aria-label="نتائج الرحلات" style="display:none">
+        <thead><tr><th id="thCarrier">الخط</th><th id="thDepart">مغادرة</th><th id="thArrive">وصول</th><th id="thDuration">المدة</th><th id="thPrice">السعر</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div id="noFlights" class="muted" style="display:block">اضغط "ابحث عن رحلات" لعرض النتائج.</div>
+    </div>
+  </section>
+
+  <!-- Results: Hotels -->
+  <section class="section" aria-labelledby="resultsHotelsTitle" id="resultsHotels">
+    <h2 id="resultsHotelsTitle">نتائج الفنادق</h2>
+    <div id="hotelGrid" class="hotel-grid" aria-live="polite">
+      <!-- hotel cards injected by JS -->
+    </div>
+    <div id="noHotels" class="muted" style="margin-top:12px">اضغط "ابحث عن فنادق" لعرض النتائج.</div>
+  </section>
+
+  <!-- Destinations -->
+  <section class="section" id="destinations">
+    <h2 id="destinationsTitle">وجهات مميزة</h2>
+    <div class="grid">
+      <div class="card"><img src="https://i.ibb.co/1NQ8vkw/IMG-3206.jpg" alt="القاهرة">
+        <h3 id="dest1">القاهرة</h3><p class="muted" id="dest1desc">بوابة التاريخ والثقافة.</p></div>
+      <div class="card"><img src="https://i.ibb.co/hx4zg0rm/IMG-3040.jpg" alt="فرنسا">
+        <h3 id="dest2">فرنسا</h3><p class="muted" id="dest2desc">رومانسية أوروبا.</p></div>
+      <div class="card"><img src="https://i.ibb.co/Vc8YZkgh/IMG-3041.jpg" alt="دبي">
+        <h3 id="dest3">دبي</h3><p class="muted" id="dest3desc">رفاهية وتجارب مميزة.</p></div></div>
+ <div class="grid">
+  <div class="card"> <img src="https://i.ibb.co/1tT928SW/43349f1d-cc31-4129-b8e7-c8b432d64587.jpg" alt="تركيا">
+    <h3 id="dest4">تركيا</h3> <p class="muted" id="dest4desc">بوابة التاريخ والثقافة.</p></div>
+    <div class="card"><img src="https://i.ibb.co/vxYxTST2/b45e3e6b-8678-49ac-ac27-ba452749a0ca.jpg"alt="السعودية">
+<h3 id="dest5">السعودية</h3><p class="muted" id="dest5desc">رومانسية أوروبا.</p></div>
+<div class="card"><img src="https://i.ibb.co/MDB1tc8B/9d816a26-26f7-4728-836f-5921ad27c33e.jpg" alt="اسبانيا">
+    <h3 id="dest6">اسبانيا</h3>  <p class="muted" id="dest6desc">رفاهية وتجارب مميزة.</p></div></div>
+<div class="grid">
+    <div class="card"> <img src="https://i.ibb.co/0pv2HG57/a8af0d61-7f2b-4f4d-935d-851d6e71256a.jpg" alt="روسيا">
+    <h3 id="dest7">روسيا</h3><p class="muted" id="dest7desc">بوابة التاريخ والثقافة.</p></div>
+  <div class="card"><img src="https://i.ibb.co/b580Zfcg/56063dc2-9ff6-43c4-8f8a-be02c4b2b033.jpg" alt="ايطاليا">
+     <h3 id="dest8">ايطاليا</h3><p class="muted" id="dest8desc">رومانسية أوروبا.</p></div>
+  <div class="card"><img src="https://i.ibb.co/vKb9Xn8/Whats-App-Image-2025-12-16-at-16-54-12-30bdd2ec.jpg" alt="المانيا">
+    <h3 id="dest9">المانيا</h3>
+    <p class="muted" id="dest9desc">رفاهية وتجارب مميزة.</p>
+  </div>
+</div>
+  </section>
+
+  <!-- Featured Hotels -->
+  <section class="section" id="featured-hotels"><h2 id="featuredHotelsTitle">فنادق مميزة</h2>
+    <div class="grid"><div class="card">
+        <img src="https://i.ibb.co/KjFsnkNQ/781665fe-818f-411a-be05-1556b0e854bb.jpg" alt="فنادق القاهرة">
+        <h3 id="feat1">فنادق القاهرة</h3>
+        <p class="muted" id="feat1desc">اكتشف أفضل فنادق العاصمة مع إطلالات مميزة.</p>
+        <!-- السعر مضاف تحت الفندق -->
+        <p class="muted" id="feat1price">السعر: 2200 جنيه مصري</p>
+        <div style="padding:0 12px 12px"><button class="book-btn" id="feat1btn">احجز الآن</button></div>
+      </div>
+      <div class="card">
+        <img src="https://i.ibb.co/CsTKWRHB/9ef3dd2e-4bd8-461b-9bc0-2c655c3a0795.jpg" alt="فنادق دبي">
+        <h3 id="feat2">فنادق دبي</h3>
+        <p class="muted" id="feat2desc">إقامة فاخرة وخدمات عالمية في قلب المدينة.</p>
+        <!-- السعر مضاف تحت الفندق -->
+        <p class="muted" id="feat2price">السعر: 4900 جنيه مصري</p>
+        <div style="padding:0 12px 12px"><button class="book-btn" id="feat2btn">احجز الآن</button></div>
+      </div>
+      <div class="card">
+        <img src="https://i.ibb.co/MkW5F7TB/13f50d83-0795-4aeb-9830-c90101d7f980.jpg" alt="فنادق فرنسا">
+        <h3 id="feat3">فنادق فرنسا</h3>
+        <p class="muted" id="feat3desc">تمتع بأجواء باريس وإقامات فندقية راقية.</p>
+        <!-- السعر مضاف تحت الفندق -->
+        <p class="muted" id="feat3price">السعر: 3100 جنيه مصري</p>
+        <div style="padding:0 12px 12px"><button class="book-btn" id="feat3btn">احجز الآن</button></div>
+      </div>
+    </div>
+<div class="grid">
+  <!-- فنادق تركيا -->
+  <div class="card">
+    <img src="https://i.ibb.co/Kp9t4RBM/cacd73e9-59ca-4a3e-be77-8457349133b3.jpg" alt="فنادق تركيا">
+    <h3 id="feat4">فنادق تركيا</h3>
+    <p class="muted" id="feat4desc">فنادق مميزة بإطلالات رائعة وخدمات ممتازة.</p>
+    <p class="muted" id="feat4price">السعر: ٢٨٠٠ جنيه مصري</p>
+    <div style="padding:0 12px 12px">
+      <button class="book-btn" id="feat4btn">احجز الآن</button>
+    </div>
+  </div>
+  <!-- فنادق السعودية -->
+  <div class="card">
+    <img src="https://i.ibb.co/RTKJZS8P/08ade3f4-b910-4f9f-999d-8e93bbcf6093.jpg" alt="فنادق السعودية">
+    <h3 id="feat5">فنادق السعودية</h3>
+    <p class="muted" id="feat5desc">إقامة مريحة بالقرب من أهم المعالم.</p>
+    <p class="muted" id="feat5price">السعر: ٣٠٠٠ جنيه مصري</p>
+    <div style="padding:0 12px 12px">
+      <button class="book-btn" id="feat5btn">احجز الآن</button>
+    </div>
+  </div>
+  <!-- فنادق اسبانيا -->
+  <div class="card">
+    <img src="https://i.ibb.co/VcWRtzPq/13d667e6-9b24-4303-9922-78a9abb315e7.jpg" alt="فنادق اسبانيا">
+    <h3 id="feat6">فنادق اسبانيا</h3>
+    <p class="muted" id="feat6desc">فنادق راقية وسط أجواء أوروبية ساحرة.</p>
+    <p class="muted" id="feat6price">السعر: ٣٧٠٠ جنيه مصري</p>
+    <div style="padding:0 12px 12px">
+      <button class="book-btn" id="feat6btn">احجز الآن</button>
+    </div>
+  </div>
+</div>
+
+<div class="grid">
+  <!-- فنادق روسيا -->
+  <div class="card">
+    <img src="https://i.ibb.co/KxFNfCYN/bcb63c64-cee8-400f-a081-f43c359f87ce.jpg" alt="فنادق روسيا">
+    <h3 id="feat7">فنادق روسيا</h3>
+    <p class="muted" id="feat7desc">إقامة مميزة بالقرب من أشهر المعالم.</p>
+    <p class="muted" id="feat7price">السعر: ٤٠٠٠ جنيه مصري</p>
+    <div style="padding:0 12px 12px">
+      <button class="book-btn" id="feat7btn">احجز الآن</button>
+    </div>
+  </div>
+
+  <!-- فنادق ايطاليا -->
+  <div class="card">
+    <img src="https://i.ibb.co/1YWyHVvR/6708d920-27c9-4cae-97c9-876d04f6f8e3.jpg" alt="فنادق ايطاليا">
+    <h3 id="feat8">فنادق ايطاليا</h3>
+    <p class="muted" id="feat8desc">فنادق فاخرة في قلب المدن الإيطالية.</p>
+    <p class="muted" id="feat8price">السعر: ٤٥٠٠ جنيه مصري</p>
+    <div style="padding:0 12px 12px">
+      <button class="book-btn" id="feat8btn">احجز الآن</button>
+    </div>
+  </div>
+
+  <!-- فنادق المانيا -->
+  <div class="card">
+    <img src="https://i.ibb.co/8LxcFx5J/dd3078ff-2f3f-45ee-8716-e6683f32739a.jpg" alt="فنادق المانيا">
+    <h3 id="feat9">فنادق المانيا</h3>
+    <p class="muted" id="feat9desc">إقامة حديثة وخدمات على أعلى مستوى.</p>
+    <p class="muted" id="feat9price">السعر: ٤٧٠٠ جنيه مصري</p>
+    <div style="padding:0 12px 12px">
+      <button class="book-btn" id="feat9btn">احجز الآن</button>
+    </div>
+  </div>
+  </section>
+    <!-- Private Jets Section -->
+
+<section class="section" id="private">
+<section id="privateJets">
+  <h2 id="pjTitle">الطائرات الخاصة</h2>
+  <p id="pjSubtitle">اختر نوع الرحلة التي تناسبك واستمتع بتجربة فاخرة</p>
+<div class="grid">
+  <div class="card">
+    <img src="https://i.ibb.co/DHVg9LcN/IMG-3239.jpg" alt="Luxury Jet">
+    <h3 id="jet1Title">الطائرة الفاخرة</h3>
+    <p class="muted" id="jet1Desc">
+      رحلات فاخرة ومريحة داخل المدن والمناطق القريبة.
+    </p>
+    <p class="muted" id="jet1Country">
+      🏙 متاح داخل المدن فقط
+    </p>
+    <p class="muted" id="jet1Price">
+      السعر يبدأ: ٨٠٠٠ جنيه مصري
+    </p>
+    <div style="padding:0 12px 12px">
+      <button class="book-btn" id="jet1Btn">اطلب الآن</button>
+    </div>
+  </div>
+
+  <!-- Jet 2: Private Helicopter (Cities Only) -->
+  <div class="card">
+    <img src="https://i.ibb.co/HpgjMdn3/IMG-3240.jpg" alt="Private Helicopter">
+    <h3 id="jet2Title">الهليكوبتر الخاصة</h3>
+    <p class="muted" id="jet2Desc">
+      رحلات سريعة ومميزة داخل المدن والمناطق القريبة.
+    </p>
+    <p class="muted" id="jet2Country">
+      🏙 متاح داخل المدن فقط
+    </p>
+    <p class="muted" id="jet2Price">
+      السعر يبدأ: ١٠٠٠٠ جنيه مصري
+    </p>
+    <div style="padding:0 12px 12px">
+      <button class="book-btn" id="jet2Btn">اطلب الآن</button>
+    </div>
+  </div>
+
+  <!-- Jet 3: Business Jet -->
+  <div class="card">
+    <img src="https://i.ibb.co/m53Qk8qK/IMG-3241.jpg" alt="Business Jet">
+    <h3 id="jet3Title">الطائرة الخاصة للأعمال</h3>
+    <p class="muted" id="jet3Desc">
+      رحلات مريحة وسريعة للرجال الأعمال والشركات.
+    </p>
+    <p class="muted" id="jet3Country">
+      🌍 متاح في معظم الدول
+    </p>
+    <p class="muted" id="jet3Price">
+      السعر يبدأ: ١٥٠٠٠ جنيه مصري
+    </p>
+    <div style="padding:0 12px 12px">
+      <button class="book-btn" id="jet3Btn">اطلب الآن</button>
+    </div>
+  </div>
+
+</div>
+</section>
+
+
+<!-- Transportation -->
+<section class="section" id="transportation">
+  <h2 id="transportationTitle">وسيلة مواصلات</h2>
+  <div class="grid">
+    <!-- Uber (Global) -->
+    <div class="card">
+      <img src="https://i.ibb.co/Pv8Vf42J/IMG-3231.jpg" alt="Uber">
+      <h3 id="trans1Title">استمتع مع أوبر</h3><p class="muted" id="trans1Desc"> رحلات سريعة وآمنة في أي وقت مع أفضل السائقين.</p>
+<p class="muted" id="trans1Country">🌍 متاح في معظم الدول</p><p class="muted" id="trans1Price">السعر يبدأ: ٣٠٠ جنيه مصري</p>
+      <div style="padding:0 12px 12px"><button class="book-btn" id="trans1Btn">اطلب الآن</button>
+      </div>
+    </div>
+    <!-- Yandex Go (Russia only) -->
+    <div class="card">
+      <img src="https://i.ibb.co/DgtNT9vP/a96bcc14-3f07-46a7-830f-27e2c1d09d08.jpg" alt="Yandex Go"><h3 id="trans2Title">ياندكس  </h3>
+      <p class="muted" id="trans2Desc"> خدمة مواصلات موثوقة وسريعة داخل المدن الروسية.</p>
+      <p class="muted" id="trans2Country">🇷🇺 متاح في روسيا فقط</p><p class="muted" id="trans2Price">السعر يبدأ: ٢٠٠ جنيه مصري</p>
+      <div style="padding:0 12px 12px"><button class="book-btn" id="trans2Btn">اطلب الآن</button>
+      </div>
+    </div>
+    <!-- BiTaksi (Turkey only) -->
+    <div class="card">
+      <img src="https://i.ibb.co/wN9ZnGDD/9cb27b75-fc7b-4c43-9dc5-5da64a758806.jpg" alt="BiTaksi"><h3 id="trans3Title">بيتاكسي</h3>
+      <p class="muted" id="trans3Desc"> أسهل طريقة لطلب التاكسي داخل المدن التركية.</p><p class="muted" id="trans3Country">🇹🇷 متاح في تركيا فقط</p>
+      <p class="muted" id="trans3Price">السعر يبدأ: ٢٢٠ جنيه مصري</p><div style="padding:0 12px 12px">
+        <button class="book-btn" id="trans3Btn">اطلب الآن</button>
+      </div>
+    </div>
+  </div>
+</section>
+  <!-- Payment Methods -->
+  <section class="section" id="payment">
+    <h2 id="paymentTitle">طرق الدفع الآمنة</h2>
+    <p class="muted" id="paymentSubtitle">اختر طريقة الدفع المناسبة لك واستمتع بعملية دفع آمنة وسريعة</p>
+    
+    <div class="payment-methods">
+      <div class="payment-card" data-payment="instapay" id="instapayCard">
+        <div class="payment-icon">💳</div>
+        <h3 id="instapayTitle">إنستا باي</h3>
+        <p class="muted" id="instapayDesc">تحويل فوري عبر البنوك</p>
+        <small class="muted" id="instapayFee">بدون رسوم إضافية</small>
+      </div>
+      
+      <div class="payment-card" data-payment="visa" id="visaCard">
+        <div class="payment-icon">💳</div>
+        <h3 id="visaTitle">فيزا/ماستركارد</h3>
+        <p class="muted" id="visaDesc">بطاقات ائتمانية دولية</p>
+        <small class="muted" id="visaFee">آمنة ومشفرة</small>
+      </div>
+      
+      <div class="payment-card" data-payment="vodafone" id="vodafoneCard">
+        <div class="payment-icon">📱</div>
+        <h3 id="vodafoneTitle">فودافون كاش</h3>
+        <p class="muted" id="vodafoneDesc">دفع عبر المحفظة الإلكترونية</p>
+        <small class="muted" id="vodafoneFee">سريع وسهل</small>
+      </div>
+      
+      <div class="payment-card" data-payment="paypal" id="paypalCard">
+        <div class="payment-icon">🌐</div>
+        <h3 id="paypalTitle">باي بال</h3>
+        <p class="muted" id="paypalDesc">الدفع الإلكتروني العالمي</p>
+        <small class="muted" id="paypalFee">متاح عالمياً</small>
+      </div>
+    </div>
+    <div class="payment-card" data-payment="cash" id="cashCard">
+  <div class="payment-icon">💵</div>
+  <h3 id="cashTitle">الدفع نقدي</h3>
+  <p class="muted" id="cashDesc">ادفع عند الاستلام أو في موقعنا مباشرة</p>
+  <small class="muted" id="cashFee">بدون أي رسوم إضافية</small>
+</div>
+
+    <div class="note" style="margin-top: 20px;">
+      <strong id="securityNoteTitle">ملاحظات الأمان:</strong>
+      <p id="securityNote">جميع عمليات الدفع مشفرة وآمنة. لا نقوم بتخزين أي معلومات دفع حساسة على خوادمنا.</p>
+    </div>
+  </section>
+
+ <!-- Reviews -->
+<section class="section" id="reviews"><h2 id="reviewsTitle">آراء العملاء</h2>
+  <div class="reviews">
+    <div class="review"><strong id="rev1user">محمود</strong>
+      <p class="muted" id="rev1text">"واجهة عملية وتجربة سريعة — أحببت سهولة الحجز."</p>
+    </div>
+    <div class="review"><strong id="rev2user">سارة</strong>
+      <p class="muted" id="rev2text">"حجز الفندق كان واضح وسلس جداً."</p>
+    </div>
+    <div class="review"><strong id="rev3user">أحمد</strong>
+      <p class="muted" id="rev3text">"خدمة عملاء ممتازة (تجريبي) — أنصح بالتجربة."</p>
+    </div>
+    <div class="review"><strong id="rev4user">خالد</strong>
+      <p class="muted" id="rev4text">"أسعار مناسبة وسرعة في التأكيد."</p>
+    </div>
+    <div class="review"><strong id="rev5user">نور</strong>
+      <p class="muted" id="rev5text">"الموقع بسيط وسهل حتى للمبتدئين."</p>
+    </div>
+    <div class="review"><strong id="rev6user">ياسمين</strong>
+      <p class="muted" id="rev6text">"تجربة حجز ممتازة من الموبايل."</p>
+    </div>
+    <div class="review"><strong id="rev7user">محمد</strong>
+  <p class="muted" id="rev7text">"الدعم الفني رد بسرعة وحل المشكلة فوراً."</p>
+</div>
+<div class="review"><strong id="rev8user">دينا</strong>
+  <p class="muted" id="rev8text">"أفضل تجربة حجز جربتها لحد دلوقتي."</p>
+</div></div>
+</section>
+  <!-- Newsletter & contact -->
+  <section class="section" id="contact">
+    <h2 id="contactTitle">ابق على تواصل</h2>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+      <div class="newsletter" style="flex:1">
+        <input id="newsEmail" type="email" placeholder="بريدك الإلكتروني" aria-label="بريدك الإلكتروني">
+        <button class="book-btn" id="subscribeBtn" style="max-width:160px">اشترك</button>
+      </div>
+      <div style="min-width:220px">
+        <p class="muted" id="office">مكتبنا: ص.ب 12345، مطار القاهرة الدولي</p>
+        <p class="muted" id="contactPhone">هاتف: +20 2 1234 5678 — بريد: support@flynext.com</p>
+      </div>
+    </div>
+    <div id="subscribeMsg" style="margin-top:8px;font-size:14px;color:var(--muted)"></div>
+  </section>
+
+</main>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <p id="footerRights">© <span id="year"></span> Fly Next — جميع الحقوق محفوظة.</p>
+    <p id="footerNote" style="opacity:.9;font-size:13px">نسخة عرضية/تجريبية — لا تقدم حجوزات فعلية.</p>
+  </div>
+</footer>
+
+<!-- Login Modal -->
+<div class="modal" id="loginModal" aria-hidden="true" aria-labelledby="loginTitle">
+  <div class="panel" role="dialog" aria-modal="true" aria-label="modal تسجيل دخول">
+    <h3 id="loginTitle" style="color:var(--deep-red);margin-bottom:8px">تسجيل الدخول</h3>
+    <form id="loginForm">
+      <input id="loginUser" type="text" placeholder="بريدك أو اسم المستخدم" required style="width:100%;padding:10px;border-radius:8px;border:1px solid #e7ecf3;margin-bottom:8px">
+      <input id="loginPass" type="password" placeholder="كلمة المرور" required style="width:100%;padding:10px;border-radius:8px;border:1px solid #e7ecf3;margin-bottom:8px">
+      <div style="display:flex;gap:8px">
+        <button class="book-btn" type="submit" id="loginBtn" style="flex:1">دخول</button>
+        <button type="button" id="closeLogin" style="flex:1;border-radius:8px;border:1px solid #ddd;background:#fff;cursor:pointer">
+  إلغاء
+</button>
+
+      </div>
+    </form>
+    <div id="registerLine" style="margin-top:10px;text-align:center;color:var(--muted)">ليس لديك حساب؟ <a href="#" id="fakeRegister">إنشاء حساب</a></div>
+  </div>
+</div>
+
+<script>
+/* ------------------ Utilities ------------------ */
+const el = (sel) => document.querySelector(sel);
+const elAll = (sel) => Array.from(document.querySelectorAll(sel));
+const save = (k,v) => { try{localStorage.setItem(k,JSON.stringify(v))}catch(e){} };
+const load = (k,def=null) => { try{const v=localStorage.getItem(k);return v?JSON.parse(v):def}catch(e){return def} };
+
+/* ------------------ Init ------------------ */
+document.getElementById('year').textContent = new Date().getFullYear();
+
+/* ------------------ Language data ------------------ */
+const texts = {
+  ar: {
+    nav: ['الرئيسية','الطيران','الفنادق','الوجهات','الطائرات الخاصة ',' وسيلة المواصلات ',' طريقة الدفع','آراء العملاء','اتصل بنا'],
+    brandTitle: 'Fly Next',
+    brandSub: 'فلاي نيكست للطيران والفنادق',
+    heroTitle: 'سافر مع فلاي نيكست — رفاهية وراحة',
+    heroSub: 'احجز رحلاتك وفنادقك بأفضل الأسعار وبواجهة سهلة وسريعة.',
+    discover: 'اكتشف العروض',
+    about: 'عن الشركة',
+    flightsTitle: 'البحث عن الرحلات',
+    hotelsTitle: 'البحث عن الفنادق',
+    fromLabel: 'من', toLabel: 'إلى', departLabel: 'تاريخ المغادرة', retLabel: 'تاريخ العودة (اختياري)', passLabel: 'الركاب',
+    cityLabel: 'المدينة', checkinLabel: 'الوصول', checkoutLabel: 'المغادرة', guestsLabel: 'النزلاء',
+    fromPlaceholder: 'من — مثلا: القاهرة (CAI)', toPlaceholder: 'إلى — مثلا: دبي (DXB)',
+    departPlaceholder: 'تاريخ المغادرة', retPlaceholder: 'تاريخ العودة (اختياري)',
+    cityPlaceholder: 'المدينة — مثلاً: دبي', checkinPlaceholder: 'تاريخ الوصول', checkoutPlaceholder: 'تاريخ المغادرة',
+    searchFlightsBtn: 'ابحث عن رحلات', searchHotelsBtn: 'ابحث عن فنادق',
+    flightsNote: 'ملاحظة: النتائج وهمية للعرض فقط.',
+    resultsFlights: 'نتائج الرحلات', resultsHotels: 'نتائج الفنادق',
+    noFlightsMessage: 'اضغط "ابحث عن رحلات" لعرض النتائج.', noHotelsMessage: 'اضغط "ابحث عن فنادق" لعرض النتائج.',
+    thCarrier: 'الخط', thDepart: 'مغادرة', thArrive: 'وصول', thDuration: 'المدة', thPrice: 'السعر',
+    bookNow: 'احجز الآن', viewBtn: 'عرض',
+    featuredHotelsTitle: 'فنادق مميزة', destinationsTitle: 'وجهات مميزة',
+    footerRights: '© {year} Fly Next — جميع الحقوق محفوظة.', footerNote: 'نسخة عرضية/تجريبية — لا تقدم حجوزات فعلية.',
+    office: 'مكتبنا: ص.ب 12345، مطار القاهرة الدولي', contactPhone: 'هاتف: +20 2 1234 5678 — بريد: support@flynext.com',
+    subscribeBtn: 'اشترك', subscribeThank: 'شكراً! تم الاشتراك (تجريبي).', subscribeInvalid: 'الرجاء إدخال بريد إلكتروني صالح.',
+ login: 'تسجيل الدخول',
+    loginUserPlaceholder: 'بريدك أو اسم المستخدم',
+    loginPassPlaceholder: 'كلمة المرور',
+    loginSuccess: 'تسجيل دخول تجريبي ناجح — (عرضي)',
+    cancel: 'إلغاء',
+    noAccountText: 'ليس لديك حساب؟',
+    createAccountText: 'إنشاء حساب',
+    registerMsg: 'إنشاء حساب تجريبي — هذه خاصية وهمية',
+    confirmFlightMsg: (f) => `تأكيد الحجز على الرحلة: ${f.carrier}\nالمغادرة: ${f.depart}\nالسعر: ${f.price}\n\nهذا حجز تجريبي.`,
+    bookedFlightMsg: 'تم الحجز (تجريبي).',
+    confirmHotelMsg: (h) => `تأكيد الحجز في: ${h.name}\nالسعر: ${h.price} EGP/ليلة\n\nهذا حجز تجريبي.`,
+    bookedHotelMsg: 'تم حجز الفندق (تجريبي).',
+    aboutAlert: 'Fly Next — موقع عرضي لتجربة واجهة الحجز. لا توجد حجوزات فعلية.',
+    discoverScroll: 'destinations', newsEmailPlaceholder: 'بريدك الإلكتروني',
+
+dest4: "تركيا",
+    dest4desc: "بوابة التاريخ والثقافة.",
+    
+    dest5: "السعودية",
+    dest5desc: "رومانسية أوروبا.",
+    
+    dest6: "اسبانيا",
+    dest6desc: "رفاهية وتجارب مميزة.",
+    
+    dest7: "روسيا",
+    dest7desc: "بوابة التاريخ والثقافة.",
+    
+    dest8: "ايطاليا",
+    dest8desc: "رومانسية أوروبا.",
+    
+    dest9: "المانيا",
+    dest9desc: "رفاهية وتجارب مميزة.",
+
+feat4: "فنادق تركيا",
+    feat4desc: "فنادق مميزة بإطلالات رائعة وخدمات ممتازة.",
+    feat4price: "السعر:  جنيه مصري",
+    feat4btn: "احجز الآن",
+
+    feat5: "فنادق السعودية",
+    feat5desc: "إقامة مريحة بالقرب من أهم المعالم.",
+    feat5price: "السعر:  جنيه مصري",
+    feat5btn: "احجز الآن",
+
+    feat6: "فنادق اسبانيا",
+    feat6desc: "فنادق راقية وسط أجواء أوروبية ساحرة.",
+    feat6price: "السعر:  جنيه مصري",
+    feat6btn: "احجز الآن",
+
+    feat7: "فنادق روسيا",
+    feat7desc: "إقامة مميزة بالقرب من أشهر المعالم.",
+    feat7price: "السعر:  جنيه مصري",
+    feat7btn: "احجز الآن",
+
+    feat8: "فنادق ايطاليا",
+    feat8desc: "فنادق فاخرة في قلب المدن الإيطالية.",
+    feat8price: "السعر:  جنيه مصري",
+    feat8btn: "احجز الآن",
+
+    feat9: "فنادق المانيا",
+    feat9desc: "إقامة حديثة وخدمات على أعلى مستوى.",
+    feat9price: "السعر:  جنيه مصري",
+    feat9btn: "احجز الآن",
+  
+
+    // أسعار الفنادق بالعربية (عرض نصي)
+   feat1price: 'السعر:٢٢٠٠ جنيه مصري',
+    feat2price: 'السعر: ٣١٠٠ جنيه مصري',
+    feat3price: 'السعر:٤٣٠٠  جنيه مصري',
+      feat4price: 'السعر:  ٢٨٠٠جنيه مصري',
+    feat5price: 'السعر:٣٠٠٠  جنيه مصري',
+    feat6price: 'السعر: ٣٧٠٠ جنيه مصري',
+      feat7price: 'السعر: ٤٠٠٠جنيه مصري',
+    feat8price: 'السعر: ٤٥٠٠ جنيه مصري',
+    featprice: 'السعر: ٤٧٠٠ جنيه مصري',
+
+
+    /* ===== Private Jets ===== */
+    pjTitle:"الطائرات الخاصة",
+    pjSubtitle:"اختر نوع الرحلة التي تناسبك واستمتع بتجربة فاخرة",
+
+    jet1Title: "الطائرة الفاخرة",
+    jet1Desc: "رحلات فاخرة ومريحة داخل المدن والمناطق القريبة.",
+    jet1Country: "🏙 متاح داخل المدن فقط",
+    jet1Price: "السعر يبدأ: ٨٠٠٠ جنيه مصري",
+    jet1Btn: "اطلب الآن",
+
+    jet2Title: "الهليكوبتر الخاصة",
+    jet2Desc: "رحلات سريعة ومميزة داخل المدن والمناطق القريبة.",
+    jet2Country: "🏙 متاح داخل المدن فقط",
+    jet2Price: "السعر يبدأ: ١٠٠٠٠ جنيه مصري",
+    jet2Btn: "اطلب الآن",
+
+    jet3Title: "الطائرة الخاصة للأعمال",
+    jet3Desc: "رحلات مريحة وسريعة للرجال الأعمال والشركات.",
+    jet3Country: "🌍 متاح في معظم الدول",
+    jet3Price: "السعر يبدأ: ١٥٠٠٠ جنيه مصري",
+    jet3Btn: "اطلب الآن",
+
+
+   
+
+   /* ===== Transportation (Arabic) ===== */
+transportationTitle: "وسيلة مواصلات",
+
+trans1Title: "استمتع مع أوبر",
+trans1Desc: "رحلات سريعة وآمنة في أي وقت مع أفضل السائقين.",
+trans1Country: "🌍 متاح في معظم الدول",
+trans1Price: "السعر يبدأ: ٣٠٠ جنيه مصري",
+trans1Btn: "اطلب الآن",
+
+trans2Title: "ياندكس",
+trans2Desc: "خدمة مواصلات موثوقة وسريعة داخل المدن الروسية.",
+trans2Country: "🇷🇺 متاح في روسيا فقط",
+trans2Price: "السعر يبدأ: ٢٠٠ جنيه مصري",
+trans2Btn: "اطلب الآن",
+
+trans3Title: "بيتاكس",
+trans3Desc: "أسهل طريقة لطلب التاكسي داخل المدن التركية.",
+trans3Country: "🇹🇷 متاح في تركيا فقط",
+trans3Price: "السعر يبدأ: ٢٢٠ جنيه مصري",
+trans3Btn: "اطلب الآن",
+   // الدفع 
+ 
+ /* ===== Payment ===== */
+    paymentTitle: "طرق الدفع الآمنة",
+    paymentSubtitle: "اختر طريقة الدفع المناسبة لك واستمتع بعملية دفع آمنة وسريعة",
+
+    instapayTitle: "إنستا باي",
+    instapayDesc: "تحويل فوري عبر البنوك",
+    instapayFee: "بدون رسوم إضافية",
+
+    visaTitle: "فيزا / ماستركارد",
+    visaDesc: "بطاقات ائتمانية دولية",
+    visaFee: "آمنة ومشفرة",
+
+    vodafoneTitle: "فودافون كاش",
+    vodafoneDesc: "دفع عبر المحفظة الإلكترونية",
+    vodafoneFee: "سريع وسهل",
+
+    paypalTitle: "باي بال",
+    paypalDesc: "الدفع الإلكتروني العالمي",
+    paypalFee: "متاح عالميًا",
+ cashTitle: "الدفع نقدي",
+    cashDesc: "ادفع عند الاستلام أو في موقعنا مباشرة",
+    cashFee: "بدون أي رسوم إضافية",
+
+    securityNoteTitle: "ملاحظات الأمان:",
+    securityNote: "جميع عمليات الدفع مشفرة وآمنة. لا نقوم بتخزين أي معلومات دفع حساسة على خوادمنا.", 
+  },
+  en: {
+    nav: ['Home','Flights','Hotels','Destinations','private planes','transportation','paayment Methods','Reviews','Contact '],
+    brandTitle: 'Fly Next', brandSub: 'Fly Next — Flights & Hotels',
+    heroTitle: 'Travel with Fly Next — Comfort & Luxury', heroSub: 'Book flights & hotels at the best rates with an easy interface.',
+    discover: 'Discover Deals', about: 'About Us',
+    flightsTitle: 'Search Flights', hotelsTitle: 'Search Hotels',
+    fromLabel: 'From', toLabel: 'To', departLabel: 'Departure Date', retLabel: 'Return Date (optional)', passLabel: 'Passengers',
+    cityLabel: 'City', checkinLabel: 'Check-in', checkoutLabel: 'Check-out', guestsLabel: 'Guests',
+    fromPlaceholder: 'From — e.g.: Cairo (CAI)', toPlaceholder: 'To — e.g.: Dubai (DXB)',
+    departPlaceholder: 'Departure date', retPlaceholder: 'Return date (optional)',
+    cityPlaceholder: 'City — e.g.: Dubai', checkinPlaceholder: 'Check-in date', checkoutPlaceholder: 'Check-out date',
+    searchFlightsBtn: 'Search Flights', searchHotelsBtn: 'Search Hotels',
+    flightsNote: 'Note: Results are demo only.',
+    resultsFlights: 'Flight Results', resultsHotels: 'Hotel Results',
+    noFlightsMessage: 'Click "Search Flights" to show results.', noHotelsMessage: 'Click "Search Hotels" to show results.',
+    thCarrier: 'Airline', thDepart: 'Depart', thArrive: 'Arrive', thDuration: 'Duration', thPrice: 'Price',
+    bookNow: 'Book Now', viewBtn: 'View',
+    featuredHotelsTitle: 'Featured Hotels', destinationsTitle: 'Top Destinations',
+    footerRights: '© {year} Fly Next — All rights reserved.', footerNote: 'Demo site — no real bookings provided.',
+    office: 'Office: P.O. Box 12345, Cairo Intl Airport', contactPhone: 'Phone: +20 2 1234 5678 — Email: support@flynext.com',
+    subscribeBtn: 'Subscribe', subscribeThank: 'Thanks! Subscribed (demo).', subscribeInvalid: 'Please enter a valid email.',
+login: 'Login',
+    loginUserPlaceholder: 'Email or username',
+    loginPassPlaceholder: 'Password',
+    loginSuccess: 'Demo login successful — (demo)',
+    cancel: 'Cancel',
+    noAccountText: 'Don’t have an account?',
+    createAccountText: 'Create account',
+    registerMsg: 'Demo register — this is a fake feature',
+    confirmFlightMsg: (f) => `Confirm booking: ${f.carrier}\nDepart: ${f.depart}\nPrice: ${f.price}\n\nThis is a demo booking.`,
+    bookedFlightMsg: 'Booked (demo).',
+    confirmHotelMsg: (h) => `Confirm booking at: ${h.name}\nPrice: ${h.price} EGP/night\n\nThis is a demo booking.`,
+    bookedHotelMsg: 'Hotel booked (demo).',
+    aboutAlert: 'Fly Next — demo site for bookings UI. No real bookings.',
+    discoverScroll: 'destinations', newsEmailPlaceholder: 'Your Email',
+
+    dest4: "Turkey",
+    dest4desc: "Gateway to history and culture",
+    
+    dest5: "Saudi Arabia",
+    dest5desc: "Romantic European vibes",
+    
+    dest6: "Spain",
+    dest6desc: "Luxury and unique experiences",
+    
+    dest7: "Russia",
+    dest7desc: "Gateway to history and culture",
+    
+    dest8: "Italy",
+    dest8desc: "Romantic European vibes",
+    
+    dest9: "Germany",
+    dest9desc: "Luxury and unique experiences",
+
+    feat4: "Hotels in Turkey",
+    feat4desc: "Premium hotels with amazing views and excellent services.",
+    feat4price: "Price: 2800 EGP",
+    feat4btn: "Book Now",
+
+    feat5: "Hotels in Saudi Arabia",
+    feat5desc: "Comfortable stays near top attractions.",
+    feat5price: "Price: 3000 EGP",
+    feat5btn: "Book Now",
+
+    feat6: "Hotels in Spain",
+    feat6desc: "Luxury hotels in a charming European atmosphere.",
+    feat6price: "Price: 3700 EGP",
+    feat6btn: "Book Now",
+
+    feat7: "Hotels in Russia",
+    feat7desc: "Great accommodation near famous landmarks.",
+    feat7price: "Price: 4000 EGP",
+    feat7btn: "Book Now",
+
+    feat8: "Hotels in Italy",
+    feat8desc: "Luxury hotels in the heart of Italian cities.",
+    feat8price: "Price: 4500 EGP",
+    feat8btn: "Book Now",
+
+    feat9: "Hotels in Germany",
+    feat9desc: "Modern accommodation with top-level services.",
+    feat9price: "Price: 4700 EGP",
+    feat9btn: "Book Now",
+
+    // أسعار الفنادق في الإنجليزية (نفس الأرقام لكن بصيغة إنجليزية)
+    feat1price: 'Price: 2200 EGP',
+    feat2price: 'Price: 3100 EGP',
+    feat3price: 'Price: 4300 EGP',
+    feat4price: 'Price: 2800 EGP',
+    feat5price: 'Price: 3000 EGP',
+    feat6price: 'Price: 3700 EGP',
+    feat7price: 'Price: 4000 EGP',
+    feat8price: 'Price: 4500 EGP',
+    feat9price: 'Price: 4700 EGP',
+    /* ===== Private Jets ===== */
+ pjTitle:"private jets",
+    pjSubtitle:"choosebyour your trip type and enjoy a luxurt experience ",
+
+
+    jet1Title: "Luxury Jet",
+    jet1Desc: "Luxury and comfortable flights within cities and nearby areas.",
+    jet1Country: "🏙 Available within cities only",
+    jet1Price: "Starting from: 8,000 EGP",
+    jet1Btn: "Book Now",
+
+    jet2Title: "Private Helicopter",
+    jet2Desc: "Fast and special flights within cities and nearby areas.",
+    jet2Country: "🏙 Available within cities only",
+    jet2Price: "Starting from: 10,000 EGP",
+    jet2Btn: "Book Now",
+
+    jet3Title: "Business Jet",
+    jet3Desc: "Comfortable and fast flights for business travelers.",
+    jet3Country: "🌍 Available in most countries",
+    jet3Price: "Starting from: 15,000 EGP",
+    jet3Btn: "Book Now",
+
+  /* ===== Transportation ===== */
+   transportationTitle: "Transportation",
+
+trans1Title: "Enjoy with Uber",
+trans1Desc: "Fast and safe rides anytime with professional drivers.",
+trans1Country: "🌍 Available in most countries",
+trans1Price: "Starting from: 300 EGP",
+trans1Btn: "Book Now",
+
+trans2Title: "Yandex ",
+trans2Desc: "Reliable and fast transportation service within Russian cities.",
+trans2Country: "🇷🇺 Available in Russia only",
+trans2Price: "Starting from: 200 EGP",
+trans2Btn: "Book Now",
+
+trans3Title: "BiTaksi",
+trans3Desc: "The easiest way to book a taxi in Turkish cities.",
+trans3Country: "🇹🇷 Available in Turkey only",
+trans3Price: "Starting from: 220 EGP",
+trans3Btn: "Book Now",
+  // الدفع 
+
+/* ===== Payment ===== */
+    paymentTitle: "Secure Payment Methods",
+    paymentSubtitle: "Choose the payment method that suits you and enjoy a fast and secure checkout",
+
+    instapayTitle: "InstaPay",
+    instapayDesc: "Instant bank transfer",
+    instapayFee: "No extra fees",
+
+    visaTitle: "Visa / MasterCard",
+    visaDesc: "International credit cards",
+    visaFee: "Secure & encrypted",
+
+    vodafoneTitle: "Vodafone Cash",
+    vodafoneDesc: "Pay via mobile wallet",
+    vodafoneFee: "Fast & easy",
+
+    paypalTitle: "PayPal",
+    paypalDesc: "Global online payment",
+    paypalFee: "Available worldwide",
+      cashTitle: "Cash Payment",
+    cashDesc: "Pay on delivery or at our location",
+    cashFee: "No additional fees",
+
+    securityNoteTitle: "Security Notes:",
+    securityNote: "All payments are encrypted and secure. We do not store any sensitive payment information on our servers."
+  }
+  }
+/* ------------------ Language persistence & apply ------------------ */
+let LANG = load('fn_lang','ar');
+function applyLang(l){
+  LANG = l; save('fn_lang',l);
+  document.documentElement.lang = (l==='ar')?'ar':'en';
+  document.documentElement.dir = (l==='ar')?'rtl':'ltr';
+
+  // Nav
+  texts[l].nav.forEach((txt,i)=>{ const elNav = el(`#nav${i}`); if(elNav) elNav.textContent = txt; });
+
+  // Brand
+  el('#brandTitle').textContent = texts[l].brandTitle;
+  el('#brandSub').textContent = texts[l].brandSub;
+
+  // Hero
+  el('#heroTitle').textContent = texts[l].heroTitle;
+  el('#heroSub').textContent = texts[l].heroSub;
+  el('#discoverBtn').textContent = texts[l].discover;
+  el('#aboutBtn').textContent = texts[l].about;
+
+  // Booking headings & placeholders (Flights)
+  el('#flightHeading').textContent = texts[l].flightsTitle;
+  // visible (sr-only) labels:
+  const lblFrom = el('#lblFrom'); if(lblFrom) lblFrom.textContent = texts[l].fromLabel;
+  const lblTo = el('#lblTo'); if(lblTo) lblTo.textContent = texts[l].toLabel;
+  const lblDepart = el('#lblDepart'); if(lblDepart) lblDepart.textContent = texts[l].departLabel;
+  const lblRet = el('#lblRet'); if(lblRet) lblRet.textContent = texts[l].retLabel;
+  const lblPass = el('#lblPass'); if(lblPass) lblPass.textContent = texts[l].passLabel;
+
+  // placeholders & aria-labels
+  if(el('#from')) { el('#from').placeholder = texts[l].fromPlaceholder; el('#from').setAttribute('aria-label', texts[l].fromLabel); }
+  if(el('#to')) { el('#to').placeholder = texts[l].toPlaceholder; el('#to').setAttribute('aria-label', texts[l].toLabel); }
+  if(el('#depart')) { el('#depart').setAttribute('aria-label', texts[l].departPlaceholder); }
+  if(el('#ret')) { el('#ret').setAttribute('aria-label', texts[l].retPlaceholder); }
+
+  el('#searchFlights').textContent = texts[l].searchFlightsBtn;
+  el('#flightsNote').textContent = texts[l].flightsNote;
+
+  // Hotels
+  el('#hotelHeading').textContent = texts[l].hotelsTitle;
+  const lblCity = el('#lblCity'); if(lblCity) lblCity.textContent = texts[l].cityLabel;
+  const lblCheckin = el('#lblCheckin'); if(lblCheckin) lblCheckin.textContent = texts[l].checkinLabel;
+  const lblCheckout = el('#lblCheckout'); if(lblCheckout) lblCheckout.textContent = texts[l].checkoutLabel;
+  const lblGuests = el('#lblGuests'); if(lblGuests) lblGuests.textContent = texts[l].guestsLabel;
+
+  if(el('#city')) { el('#city').placeholder = texts[l].cityPlaceholder; el('#city').setAttribute('aria-label', texts[l].cityLabel); }
+  if(el('#checkin')) { el('#checkin').setAttribute('aria-label', texts[l].checkinPlaceholder); }
+  if(el('#checkout')) { el('#checkout').setAttribute('aria-label', texts[l].checkoutPlaceholder); }
+  if(el('#guests')) { el('#guests').setAttribute('aria-label', texts[l].guestsLabel); }
+
+  el('#searchHotels').textContent = texts[l].searchHotelsBtn;
+
+  // Results titles and table headers
+  el('#resultsFlightsTitle').textContent = texts[l].resultsFlights;
+  el('#resultsHotelsTitle').textContent = texts[l].resultsHotels;
+  el('#noFlights').textContent = texts[l].noFlightsMessage;
+  el('#noHotels').textContent = texts[l].noHotelsMessage;
+  el('#thCarrier').textContent = texts[l].thCarrier;
+  el('#thDepart').textContent = texts[l].thDepart;
+  el('#thArrive').textContent = texts[l].thArrive;
+  el('#thDuration').textContent = texts[l].thDuration;
+  el('#thPrice').textContent = texts[l].thPrice;
+
+  // Destinations & featured
+  el('#destinationsTitle').textContent = texts[l].destinationsTitle;
+  el('#dest1').textContent = (l==='ar')? 'القاهرة' : 'Cairo';
+  el('#dest1desc').textContent = (l==='ar')? 'بوابة التاريخ والثقافة.' : 'Gate to history & culture.';
+  el('#dest2').textContent = (l==='ar')? 'باريس' : 'Paris';
+  el('#dest2desc').textContent = (l==='ar')? 'رومانسية أوروبا.' : 'Europe’s romance.';
+  el('#dest3').textContent = (l==='ar')? 'دبي' : 'Dubai';
+  el('#dest3desc').textContent = (l==='ar')? 'رفاهية وتجارب مميزة.' : 'Luxury & unique experiences.';
+  el('#dest4').textContent = (l==='ar')? 'تركيا' : 'Turkey';
+  el('#dest4desc').textContent = (l==='ar')? 'بوابة التاريخ والثقافة.' : 'Gateway to history and culture.';
+  el('#dest5').textContent = (l==='ar')? 'السعودية' : 'Saudi Arabia';
+  el('#dest5desc').textContent = (l==='ar')? 'رومانسية أوروبا.' : 'Romantic European vibes.';
+  el('#dest6').textContent = (l==='ar')? 'اسبانيا' : 'Spain';
+  el('#dest6desc').textContent = (l==='ar')? 'رفاهية وتجارب مميزة.' : 'Luxury and unique experiences.';
+  el('#dest7').textContent = (l==='ar')? 'روسيا' : 'Russia';
+  el('#dest7desc').textContent = (l==='ar')? 'بوابة التاريخ والثقافة.' : 'Gateway to history and culture.';
+  el('#dest8').textContent = (l==='ar')? 'ايطاليا' : 'Italy';
+  el('#dest8desc').textContent = (l==='ar')? 'رومانسية أوروبا.' : 'Romantic European vibes.';
+  el('#dest9').textContent = (l==='ar')? 'المانيا' : 'Germany';
+  el('#dest9desc').textContent = (l==='ar')? 'رفاهية وتجارب مميزة.' : 'Luxury and unique experiences.';
+
+
+
+  el('#featuredHotelsTitle').textContent = texts[l].featuredHotelsTitle;
+  el('#feat1').textContent = (l==='ar')? 'فنادق القاهرة' : 'Cairo Hotels';
+  el('#feat1desc').textContent = (l==='ar')? 'اكتشف أفضل فنادق العاصمة مع إطلالات مميزة.' : 'Discover top city hotels with great views.';
+  el('#feat1btn').textContent = texts[l].bookNow;
+  el('#feat2').textContent = (l==='ar')? 'فنادق دبي' : 'Dubai Hotels';
+  el('#feat2desc').textContent = (l==='ar')? 'إقامة فاخرة وخدمات عالمية في قلب المدينة.' : 'Luxurious stays with world-class service.';
+  el('#feat2btn').textContent = texts[l].bookNow;
+  el('#feat3').textContent = (l==='ar')? 'فنادق فرنسا' : 'France Hotels';
+  el('#feat3desc').textContent = (l==='ar')? 'تمتع بأجواء باريس وإقامات فندقية راقية.' : 'Enjoy Parisian vibes and elegant stays.';
+  el('#feat3btn').textContent = texts[l].bookNow;
+el('#feat4').textContent = (l==='ar')? 'فنادق تركيا' : 'Hotels in Turkey';
+el('#feat4desc').textContent = (l==='ar')? 'فنادق مميزة بإطلالات رائعة وخدمات ممتازة.' : 'Premium hotels with amazing views and excellent services.';
+el('#feat4btn').textContent = texts[l].bookNow;
+
+el('#feat5').textContent = (l==='ar')? 'فنادق السعودية' : 'Hotels in Saudi Arabia';
+el('#feat5desc').textContent = (l==='ar')? 'إقامة مريحة بالقرب من أهم المعالم.' : 'Comfortable stays near top attractions.';
+el('#feat5btn').textContent = texts[l].bookNow;
+
+el('#feat6').textContent = (l==='ar')? 'فنادق اسبانيا' : 'Hotels in Spain';
+el('#feat6desc').textContent = (l==='ar')? 'فنادق راقية وسط أجواء أوروبية ساحرة.' : 'Luxury hotels in a charming European atmosphere.';
+el('#feat6btn').textContent = texts[l].bookNow;
+
+el('#feat7').textContent = (l==='ar')? 'فنادق روسيا' : 'Hotels in Russia';
+el('#feat7desc').textContent = (l==='ar')? 'إقامة مميزة بالقرب من أشهر المعالم.' : 'Great accommodation near famous landmarks.';
+el('#feat7btn').textContent = texts[l].bookNow;
+
+el('#feat8').textContent = (l==='ar')? 'فنادق ايطاليا' : 'Hotels in Italy';
+el('#feat8desc').textContent = (l==='ar')? 'فنادق فاخرة في قلب المدن الإيطالية.' : 'Luxury hotels in the heart of Italian cities.';
+el('#feat8btn').textContent = texts[l].bookNow;
+
+el('#feat9').textContent = (l==='ar')? 'فنادق المانيا' : 'Hotels in Germany';
+el('#feat9desc').textContent = (l==='ar')? 'إقامة حديثة وخدمات على أعلى مستوى.' : 'Modern accommodation with top-level services.';
+el('#feat9btn').textContent = texts[l].bookNow;
+// مثال لفندق واحد
+el('#feat4price').textContent = (l==='ar')? 'السعر: ٢٨٠٠ جنيه مصري' : 'Price: 2800 EGP';
+el('#feat5price').textContent = (l==='ar')? 'السعر: ٣٠٠٠ جنيه مصري' : 'Price: 3000 EGP';
+el('#feat6price').textContent = (l==='ar')? 'السعر: ٣٠٠٠ جنيه مصري' : 'Price: 3700 EGP';
+el('#feat7price').textContent = (l==='ar')? 'السعر: ٤٠٠٠  جنيه مصري' : 'Price: 4000 EGP';
+el('#feat8price').textContent = (l==='ar')? 'السعر: ٤٥٠٠ جنيه مصري' : 'Price: 4500 EGP';
+el('#feat9price').textContent = (l==='ar')? 'السعر: ٤٧٠٠ جنيه مصري' : 'Price: 4700 EGP';
+  
+  // ** هنا نحدّث عناصر الأسعار المضافة **
+  if(el('#feat1price')) el('#feat1price').textContent = texts[l].feat1price;
+  if(el('#feat2price')) el('#feat2price').textContent = texts[l].feat2price;
+  if(el('#feat3price')) el('#feat3price').textContent = texts[l].feat3price;  
+
+/* ===== Private Jets Section Title ===== */
+el('#pjTitle').textContent    = texts[l].pjTitle;
+el('#pjSubtitle').textContent = texts[l].pjSubtitle;
+// Jet 1
+el('#jet1Title').textContent   = texts[l].jet1Title;
+el('#jet1Desc').textContent    = texts[l].jet1Desc;
+el('#jet1Country').textContent = texts[l].jet1Country;
+el('#jet1Price').textContent   = texts[l].jet1Price;
+el('#jet1Btn').textContent     = texts[l].jet1Btn;
+
+// Jet 2
+el('#jet2Title').textContent   = texts[l].jet2Title;
+el('#jet2Desc').textContent    = texts[l].jet2Desc;
+el('#jet2Country').textContent = texts[l].jet2Country;
+el('#jet2Price').textContent   = texts[l].jet2Price;
+el('#jet2Btn').textContent     = texts[l].jet2Btn;
+
+// Jet 3
+el('#jet3Title').textContent   = texts[l].jet3Title;
+el('#jet3Desc').textContent    = texts[l].jet3Desc;
+el('#jet3Country').textContent = texts[l].jet3Country;
+el('#jet3Price').textContent   = texts[l].jet3Price;
+el('#jet3Btn').textContent     = texts[l].jet3Btn;
+
+  /* ===== Transportation ===== */
+el('#transportationTitle').textContent = texts[l].transportationTitle;
+
+// Uber
+el('#trans1Title').textContent = texts[l].trans1Title;
+el('#trans1Desc').textContent  = texts[l].trans1Desc;
+el('#trans1Country').textContent  = texts[l].trans1Country;  // <-- هنا
+el('#trans1Price').textContent = texts[l].trans1Price;
+el('#trans1Btn').textContent   = texts[l].trans1Btn;
+
+// Yandex Go
+el('#trans2Title').textContent = texts[l].trans2Title;
+el('#trans2Desc').textContent  = texts[l].trans2Desc;
+el('#trans2Country').textContent  = texts[l].trans2Country;  // <-- هنا
+el('#trans2Price').textContent = texts[l].trans2Price;
+el('#trans2Btn').textContent   = texts[l].trans2Btn;
+
+// BiTaksi
+el('#trans3Title').textContent = texts[l].trans3Title;
+el('#trans3Desc').textContent  = texts[l].trans3Desc;
+el('#trans3Country').textContent  = texts[l].trans3Country;  // <-- هنا
+el('#trans3Price').textContent = texts[l].trans3Price;
+el('#trans3Btn').textContent   = texts[l].trans3Btn;
+/* ===== Payment Methods ===== */
+el('#paymentTitle').textContent = texts[l].paymentTitle;
+el('#paymentSubtitle').textContent = texts[l].paymentSubtitle;
+
+el('#instapayTitle').textContent = texts[l].instapayTitle;
+el('#instapayDesc').textContent  = texts[l].instapayDesc;
+el('#instapayFee').textContent   = texts[l].instapayFee;
+
+el('#visaTitle').textContent = texts[l].visaTitle;
+el('#visaDesc').textContent  = texts[l].visaDesc;
+el('#visaFee').textContent   = texts[l].visaFee;
+
+el('#vodafoneTitle').textContent = texts[l].vodafoneTitle;
+el('#vodafoneDesc').textContent  = texts[l].vodafoneDesc;
+el('#vodafoneFee').textContent   = texts[l].vodafoneFee;
+
+el('#paypalTitle').textContent = texts[l].paypalTitle;
+el('#paypalDesc').textContent  = texts[l].paypalDesc;
+el('#paypalFee').textContent   = texts[l].paypalFee;
+// 
+el('#cashTitle').textContent = (l==='ar')? 'الدفع نقدي' : 'Cash Payment';
+el('#cashDesc').textContent = (l==='ar')? 'ادفع عند الاستلام أو في موقعنا مباشرة' : 'Pay on delivery or at our location';
+el('#cashFee').textContent = (l==='ar')? 'بدون أي رسوم إضافية' : 'No additional fees';
+el('#securityNoteTitle').textContent = texts[l].securityNoteTitle;
+el('#securityNote').textContent      = texts[l].securityNote;
+  // Reviews
+el('#reviewsTitle').textContent = texts[l].nav[8] || 'Reviews';
+
+if (l === 'en') {
+  el('#rev1user').textContent = 'Mahmoud';
+  el('#rev1text').textContent = '"Practical UI and fast experience — loved the booking flow."';
+
+  el('#rev2user').textContent = 'Sarah';
+  el('#rev2text').textContent = '"Hotel booking was very clear and smooth."';
+
+  el('#rev3user').textContent = 'Ahmed';
+  el('#rev3text').textContent = '"Excellent demo customer support — recommended."';
+
+  el('#rev4user').textContent = 'Khaled';
+  el('#rev4text').textContent = '"Good prices and fast confirmation."';
+
+  el('#rev5user').textContent = 'Nour';
+  el('#rev5text').textContent = '"Simple and easy website, even for beginners."';
+
+  el('#rev6user').textContent = 'Yasmin';
+  el('#rev6text').textContent = '"Great booking experience on mobile."';
+
+  // جديد
+  el('#rev7user').textContent = 'Mohamed';
+  el('#rev7text').textContent = '"Customer support replied fast and solved the issue immediately."';
+
+  el('#rev8user').textContent = 'Dina';
+  el('#rev8text').textContent = '"The best booking experience I have tried so far."';
+
+} else {
+  el('#rev1user').textContent = 'محمود';
+  el('#rev1text').textContent = '"واجهة عملية وتجربة سريعة — أحببت سهولة الحجز."';
+
+  el('#rev2user').textContent = 'سارة';
+  el('#rev2text').textContent = '"حجز الفندق كان واضح وسلس جداً."';
+
+  el('#rev3user').textContent = 'أحمد';
+  el('#rev3text').textContent = '"خدمة عملاء ممتازة (تجريبي) — أنصح بالتجربة."';
+
+  el('#rev4user').textContent = 'خالد';
+  el('#rev4text').textContent = '"أسعار مناسبة وسرعة في التأكيد."';
+
+  el('#rev5user').textContent = 'نور';
+  el('#rev5text').textContent = '"الموقع بسيط وسهل حتى للمبتدئين."';
+
+  el('#rev6user').textContent = 'ياسمين';
+  el('#rev6text').textContent = '"تجربة حجز ممتازة من الموبايل."';
+
+  // جديد
+  el('#rev7user').textContent = 'محمد';
+  el('#rev7text').textContent = '"الدعم الفني رد بسرعة وحل المشكلة فوراً."';
+
+  el('#rev8user').textContent = 'دينا';
+  el('#rev8text').textContent = '"أفضل تجربة حجز جربتها لحد دلوقتي."';
+}
+
+  // Contact & footer
+  el('#contactTitle').textContent = texts[l].nav[8] || 'Contact';
+  if(el('#newsEmail')) el('#newsEmail').placeholder = texts[l].newsEmailPlaceholder || '';
+  el('#subscribeBtn').textContent = texts[l].subscribeBtn;
+  el('#office').textContent = texts[l].office;
+  el('#contactPhone').textContent = texts[l].contactPhone;
+
+  // Login & register texts
+  el('#loginBtn').textContent = texts[l].login;
+  el('#openLogin').textContent = texts[l].login;
+  el('#loginTitle').textContent = texts[l].login;
+  el('#loginUser').placeholder = texts[l].loginUserPlaceholder;
+  el('#loginPass').placeholder = texts[l].loginPassPlaceholder;
+  // register line
+  const regLine = el('#registerLine');
+  if(regLine){
+    regLine.innerHTML = `${texts[l].noAccountText} <a href="#" id="fakeRegister">${texts[l].createAccountText}</a>`;
+  }
+
+  const footerText = texts[l].footerRights.replace('{year}', new Date().getFullYear());
+  el('#footerRights').textContent = footerText;
+  el('#footerNote').textContent = texts[l].footerNote;
+
+  // Flags active state
+  el('#egBtn').classList.toggle('active', l==='ar');
+  el('#gbBtn').classList.toggle('active', l==='en');
+  el('#egBtn').setAttribute('aria-pressed', String(l==='ar'));
+  el('#gbBtn').setAttribute('aria-pressed', String(l==='en'));
+
+  // font-family tweak
+  if(l==='ar'){ document.body.style.fontFamily = '"Cairo", "Segoe UI", Roboto, Arial, sans-serif'; }
+  else { document.body.style.fontFamily = '"Segoe UI", Roboto, Arial, sans-serif'; }
+}
+
+// Attach events for flag buttons
+el('#egBtn').addEventListener('click', ()=> applyLang('ar'));
+el('#gbBtn').addEventListener('click', ()=> applyLang('en'));
+
+// apply initial language (will read from localStorage if set)
+applyLang(LANG);
+
+/* ------------------ Smooth nav ------------------ */
+elAll('[data-nav]').forEach(a=>{
+  a.addEventListener('click', (e)=>{
+    e.preventDefault();
+    const id=a.getAttribute('href').slice(1);
+    const target=document.getElementById(id);
+    if(target) target.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+});
+
+/* ------------------ Login modal ------------------ */
+const loginModal = el('#loginModal');
+el('#openLogin').addEventListener('click',(e)=>{ e.preventDefault(); loginModal.classList.add('open'); loginModal.style.display='flex'; loginModal.setAttribute('aria-hidden','false'); el('#loginUser').focus(); });
+el('#closeLogin').addEventListener('click', ()=> { loginModal.classList.remove('open'); loginModal.style.display='none'; loginModal.setAttribute('aria-hidden','true'); });
+el('#loginForm').addEventListener('submit',(e)=>{ e.preventDefault(); alert(texts[LANG].loginSuccess); loginModal.classList.remove('open'); loginModal.style.display='none'; loginModal.setAttribute('aria-hidden','true'); });
+
+elAll('#registerLine a, #fakeRegister').forEach(a=>{
+  if(a) a.addEventListener('click',(e)=>{ e.preventDefault(); alert(texts[LANG].registerMsg); });
+});
+
+window.addEventListener('keydown',(e)=>{ if(e.key==='Escape'){ loginModal.classList.remove('open'); loginModal.style.display='none'; loginModal.setAttribute('aria-hidden','true'); } });
+
+/* ------------------ Flights search ------------------ */
+function fmtDateLocal(d){
+  const opts={year:'numeric',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'};
+  return new Date(d).toLocaleString(LANG==='ar'?'ar-EG':'en-US',opts);
+}
+function generateFlightResults(from,to,depart,pass){
+  const carriers = [
+    {ar:' اكسبرس',en:' Express'},
+    {ar:' كلاسيك',en:' Classic'},
+    {ar:' بريميوم',en:' Premium'}
+  ];
+  const durations=['2h 10m','3h 35m','5h 05m'];
+  const base=[1200,1850,2499];
+  const rows=[];
+  const departDate = new Date(depart);
+  for(let i=0;i<3;i++){
+    const dep = new Date(departDate.getTime() + (i*2)*3600*1000 + (Math.random()*2*3600*1000));
+    const durHours = durations[i].split('h')[0].trim();
+    const arr = new Date(dep.getTime() + parseFloat(durHours)*3600*1000 + (Math.random()*1800*1000));
+    rows.push({
+      carrier: (LANG==='ar')? carriers[i].ar : carriers[i].en,
+      depart: fmtDateLocal(dep),
+      arrive: fmtDateLocal(arr),
+      duration: durations[i],
+      price: (base[i]*Math.max(1,parseInt(pass))).toFixed(0) + ' EGP'
+    });
+  }
+  return rows;
+}
+
+el('#searchFlights').addEventListener('click', ()=>{
+  const from = el('#from').value.trim();
+  const to = el('#to').value.trim();
+  const depart = el('#depart').value;
+  const pass = el('#pass').value || 1;
+  if(!from || !to || !depart){ alert(LANG==='ar' ? 'الرجاء إدخال من، إلى، وتاريخ المغادرة.' : 'Please enter from, to and departure date.'); return; }
+  const rows = generateFlightResults(from,to,depart,pass);
+  const table = el('#flightsTable'); const tbody = table.querySelector('tbody'); tbody.innerHTML='';
+  rows.forEach(r=>{
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td><strong>${r.carrier}</strong></td>
+      <td>${r.depart}</td>
+      <td>${r.arrive}</td>
+      <td>${r.duration}</td>
+      <td>${r.price}</td>
+      <td><button class="action-btn" data-flight='${JSON.stringify(r)}'>${texts[LANG].bookNow}</button></td>`;
+    tbody.appendChild(tr);
+  });
+  el('#noFlights').style.display='none'; table.style.display='table';
+  table.scrollIntoView({behavior:'smooth'});
+});
+
+/* Flight booking delegation */
+el('#flightsTable').addEventListener('click',(e)=>{
+  if(e.target.matches('.action-btn')){
+    const data = e.target.getAttribute('data-flight');
+    let flight = {};
+    try{ flight = JSON.parse(data); }catch(e){}
+    const confirmMsg = texts[LANG].confirmFlightMsg(flight);
+    if(confirm(confirmMsg)){ alert(texts[LANG].bookedFlightMsg); }
+  }
+});
+
+/* ------------------ Hotels search ------------------ */
+const sampleHotels = [
+  {name:{ar:'فندق جراند',en:'Grand Hotel'},desc:{ar:'5 نجوم — موقع مميز وخدمة فاخرة',en:'5 stars — prime location & luxury service'},img:'https://i.ibb.co/cS3CpPty/IMG-3042.jpg',price:2200,stars:5},
+  {name:{ar:'فندق إيليت',en:'Elite Hotel'},desc:{ar:'4 نجوم — قريب من المعالم',en:'4 stars — close to landmarks'},img:'https://i.ibb.co/ZzHbj9bC/IMG-3043.jpg',price:1400,stars:4},
+  {name:{ar:'منتجع بلو باي',en:'Blue Bay Resort'},desc:{ar:'منتجع فاخر بإطلالة خلابة',en:'Luxury resort with stunning views'},img:'https://i.ibb.co/BHGKyfy2/IMG-3044.jpg',price:3200,stars:5},
+  {name:{ar:'بنسيون المدينة',en:'City Pension'},desc:{ar:'مريح واقتصادي',en:'Comfortable & budget-friendly'},img:'https://i.ibb.co/YVFsFw7/IMG-3062.jpg',price:700,stars:3}
+];
+
+el('#searchHotels').addEventListener('click', ()=>{
+  const city = el('#city').value.trim();
+  const checkin = el('#checkin').value, checkout = el('#checkout').value, guests = el('#guests').value;
+  if(!city || !checkin || !checkout){ alert(LANG==='ar' ? 'الرجاء إدخال المدينة وتواريخ الوصول والمغادرة.' : 'Please enter city, check-in and check-out dates.'); return; }
+  const results = sampleHotels.map((h,i)=> ({...h, nameText: (LANG==='ar')? h.name.ar : h.name.en, descText: (LANG==='ar')? h.desc.ar : h.desc.en, price: Math.round(h.price * (1 + Math.random()*0.25))}));
+  const grid = el('#hotelGrid'); grid.innerHTML='';
+  results.forEach(h=>{
+    const div = document.createElement('div'); div.className='hotel-card';
+    div.innerHTML = `<img src="${h.img}" alt="${h.nameText}">
+      <div class="hotel-info"><h3>${h.nameText} — ${city}</h3>
+      <p class="muted">${h.descText}</p>
+      <p style="margin:8px 0"><strong>${h.price} EGP / night</strong> — ${'★'.repeat(h.stars)}</p>
+      <div style="display:flex;gap:8px"><button class="book-btn" data-hotel='${JSON.stringify(h)}'>${texts[LANG].bookNow}</button><button class="action-btn" data-hotel-view='${h.nameText}'>${texts[LANG].viewBtn}</button></div>
+      </div>`;
+    grid.appendChild(div);
+  });
+  el('#noHotels').style.display='none';
+  grid.scrollIntoView({behavior:'smooth'});
+});
+
+/* Hotel booking / view handler */
+el('#hotelGrid').addEventListener('click',(e)=>{
+  if(e.target.matches('.book-btn')){
+    const data = e.target.getAttribute('data-hotel');
+    let hotel={}; try{hotel=JSON.parse(data)}catch(e){}
+    const confirmMsg = texts[LANG].confirmHotelMsg({name:hotel.nameText,price:hotel.price});
+    if(confirm(confirmMsg)) alert(texts[LANG].bookedHotelMsg);
+  } else if(e.target.matches('.action-btn')){
+    const view = e.target.getAttribute('data-hotel-view') || '';
+    alert((LANG==='ar' ? 'عرض معلومات الفندق: ' : 'Show hotel: ') + view + (LANG==='ار' ? '\nهذه معلومات تجريبية.' : '\nThis is demo info.'));
+  }
+});
+
+/* ------------------ Newsletter subscribe ------------------ */
+el('#subscribeBtn').addEventListener('click', ()=>{
+  const em = el('#newsEmail').value.trim();
+  const msg = el('#subscribeMsg');
+  const valid = em.includes('@') && em.includes('.');
+  if(!valid){ msg.textContent = texts[LANG].subscribeInvalid; msg.style.color='crimson'; return; }
+  msg.textContent = texts[LANG].subscribeThank; msg.style.color='green';
+  el('#newsEmail').value='';
+});
+
+/* ------------------ Discover & About shortcuts ------------------ */
+el('#discoverBtn').addEventListener('click', ()=> el('#'+texts[LANG].discoverScroll).scrollIntoView({behavior:'smooth'}));
+el('#aboutBtn').addEventListener('click', ()=> alert(texts[LANG].aboutAlert));
+
+/* Accessibility helper */
+document.addEventListener('keyup',(e)=>{ if(e.key === 'Tab') document.body.classList.add('show-focus'); });
+
+/* End */
+</script>
+
+</body>
+</html>
